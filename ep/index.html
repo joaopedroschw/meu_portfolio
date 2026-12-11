@@ -6,7 +6,7 @@
   <title>COIMBRA: The Best City to Live and to Love — Estudos em Performance</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;0,9..144,900;1,9..144,600;1,9..144,800&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;0,9..144,900;1,9..144,400;1,9..144,600;1,9..144,800&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
     :root, html[data-theme="tv"] {
       --cobalt: #121742;
@@ -16,6 +16,8 @@
       --sky: #5CC0F5;
       --cream: #F7F5F0;
       --ink: #0B0D14;
+      --quote-bg: rgba(247, 245, 240, 0.96);
+      --quote-ink: #11131A;
       --serif: 'Fraunces', Georgia, serif;
       --sans: 'Space Grotesk', system-ui, sans-serif;
       --mono: 'Space Mono', monospace;
@@ -29,6 +31,8 @@
       --sky: #55B3E8;
       --cream: #F7F5F0;
       --ink: #11131A;
+      --quote-bg: #F7F5F0;
+      --quote-ink: #11131A;
     }
 
     html[data-theme="paper"] {
@@ -39,9 +43,10 @@
       --sky: #55B3E8;
       --cream: #F7F5F0;
       --ink: #11131A;
+      --quote-bg: #FFFFFF;
+      --quote-ink: #11131A;
     }
 
-    /* Ajustes finos de contraste para o modo Lambe-Lambe (papel claro) */
     html[data-theme="paper"] body {
       color: var(--ink);
     }
@@ -53,10 +58,11 @@
       color: #1E2785;
       text-shadow: 5px 5px 0 var(--lime);
     }
-    html[data-theme="paper"] h2,
     .cover-sub { color: var(--cream); }
+    html[data-theme="paper"] h2,
     html[data-theme="paper"] .cover-sub,
-    html[data-theme="paper"] .punchline {
+    html[data-theme="paper"] .punchline,
+    html[data-theme="paper"] .lead-note {
       color: var(--ink);
     }
     html[data-theme="paper"] h2 .hl-lime {
@@ -90,6 +96,11 @@
       color: #F7F5F0;
       border-color: var(--ink);
       box-shadow: 8px 8px 0 var(--ink);
+    }
+    html[data-theme="paper"] .apa-quote.dark-quote {
+      background: #1E2785;
+      color: #F7F5F0;
+      border-color: var(--ink);
     }
     html[data-theme="paper"] .clip-btn {
       background: #FFFFFF;
@@ -153,7 +164,7 @@
       inset: 0;
       display: grid;
       grid-template-rows: auto 1fr auto;
-      padding: 2.2rem 3.4rem 1.8rem;
+      padding: 1.7rem 3.1rem 1.45rem;
       background: var(--cobalt);
       opacity: 0;
       visibility: hidden;
@@ -184,7 +195,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      margin-bottom: 1rem;
+      margin-bottom: 0.7rem;
     }
 
     .section-sticker {
@@ -195,10 +206,10 @@
       color: var(--ink);
       font-family: var(--mono);
       font-weight: 700;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      padding: 0.38rem 0.85rem;
+      padding: 0.34rem 0.82rem;
       border: 2.5px solid var(--ink);
       box-shadow: 4px 4px 0 var(--ink);
       transform: rotate(-1deg);
@@ -216,10 +227,10 @@
 
     .top-meta {
       font-family: var(--mono);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: rgba(247, 245, 240, 0.88);
       background: var(--cobalt-deep);
-      padding: 0.32rem 0.75rem;
+      padding: 0.3rem 0.75rem;
       border: 1.5px solid rgba(247, 245, 240, 0.25);
       border-radius: 999px;
     }
@@ -229,7 +240,7 @@
       z-index: 3;
       display: grid;
       align-content: center;
-      gap: 2rem;
+      gap: 1.8rem;
       height: 100%;
       min-height: 0;
     }
@@ -240,7 +251,7 @@
     }
 
     .cols-split {
-      grid-template-columns: 0.92fr 1.18fr;
+      grid-template-columns: 0.96fr 1.14fr;
       align-items: center;
     }
 
@@ -258,7 +269,7 @@
     .giant-title {
       font-family: var(--serif);
       font-weight: 900;
-      font-size: clamp(3.3rem, 6.2vw, 6.1rem);
+      font-size: clamp(3.2rem, 6vw, 5.9rem);
       line-height: 0.95;
       color: var(--lime);
       text-shadow: 5px 5px 0 var(--ink);
@@ -268,10 +279,10 @@
     h2 {
       font-family: var(--serif);
       font-weight: 800;
-      font-size: clamp(2.1rem, 3.7vw, 3.45rem);
-      line-height: 1.05;
+      font-size: clamp(1.85rem, 3.1vw, 2.95rem);
+      line-height: 1.06;
       color: var(--cream);
-      margin-bottom: 1rem;
+      margin-bottom: 0.75rem;
     }
 
     h2 .hl-lime {
@@ -281,17 +292,109 @@
     h2 .hl-red {
       background: var(--red);
       color: var(--cream);
-      padding: 0 0.28rem;
+      padding: 0 0.26rem;
       box-decoration-break: clone;
       -webkit-box-decoration-break: clone;
     }
 
     .punchline {
-      font-size: clamp(1.15rem, 1.65vw, 1.5rem);
-      line-height: 1.42;
+      font-size: clamp(1.08rem, 1.5vw, 1.38rem);
+      line-height: 1.4;
       font-weight: 500;
       color: var(--cream);
-      max-width: 44ch;
+      max-width: 45ch;
+    }
+
+    .lead-note {
+      font-size: clamp(0.96rem, 1.18vw, 1.1rem);
+      line-height: 1.38;
+      color: var(--cream);
+      margin-bottom: 0.75rem;
+      opacity: 0.95;
+    }
+
+    /* Direct Verbatim APA Quote Component */
+    .apa-quote {
+      position: relative;
+      background: var(--quote-bg);
+      color: var(--quote-ink);
+      border: 2.5px solid var(--ink);
+      border-left: 8px solid var(--red);
+      box-shadow: 6px 6px 0 var(--ink);
+      padding: 0.78rem 1rem 0.68rem;
+      margin-top: 0.65rem;
+      border-radius: 3px;
+    }
+
+    .apa-quote.compact {
+      padding: 0.56rem 0.85rem 0.5rem;
+      margin-top: 0.48rem;
+    }
+
+    .apa-quote.compact blockquote {
+      font-size: clamp(0.86rem, 1.02vw, 0.96rem);
+      line-height: 1.31;
+    }
+
+    .apa-quote.compact .apa-ref {
+      margin-top: 0.3rem;
+      font-size: 0.7rem;
+    }
+
+    .apa-quote.lime-bar {
+      border-left-color: var(--lime);
+    }
+
+    .apa-quote.sky-bar {
+      border-left-color: var(--sky);
+    }
+
+    .apa-quote.dark-quote {
+      background: var(--cobalt-deep);
+      color: var(--cream);
+      border-color: rgba(247, 245, 240, 0.35);
+      border-left: 8px solid var(--lime);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    .apa-quote blockquote {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(0.92rem, 1.14vw, 1.07rem);
+      line-height: 1.36;
+    }
+
+    .apa-quote .apa-ref {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.42rem;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 0.73rem;
+      letter-spacing: 0.01em;
+    }
+
+    .apa-quote .apa-ref span {
+      background: var(--sky);
+      color: var(--ink);
+      border: 1.8px solid var(--ink);
+      padding: 0.1rem 0.48rem;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .apa-quote.dark-quote .apa-ref span {
+      background: var(--lime);
+      color: var(--ink);
+    }
+
+    .quote-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+      align-items: stretch;
     }
 
     .sticker-card {
@@ -299,7 +402,7 @@
       color: var(--ink);
       border: 3px solid var(--ink);
       box-shadow: 8px 8px 0 var(--ink);
-      padding: 1.4rem 1.6rem;
+      padding: 1.15rem 1.35rem;
       border-radius: 4px;
     }
 
@@ -319,13 +422,13 @@
       display: inline-block;
       font-family: var(--mono);
       font-weight: 700;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       background: var(--sky);
       color: var(--ink);
       border: 2px solid var(--ink);
       box-shadow: 3px 3px 0 var(--ink);
-      padding: 0.16rem 0.55rem;
-      margin-top: 0.55rem;
+      padding: 0.14rem 0.52rem;
+      margin-top: 0.45rem;
       margin-right: 0.35rem;
     }
 
@@ -333,16 +436,16 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.9rem;
+      gap: 0.7rem;
     }
 
     .short-points li {
       background: var(--cobalt-deep);
       border: 2px solid rgba(247, 245, 240, 0.28);
       border-left: 7px solid var(--lime);
-      padding: 0.85rem 1.1rem;
-      font-size: clamp(1rem, 1.24vw, 1.15rem);
-      line-height: 1.38;
+      padding: 0.72rem 0.98rem;
+      font-size: clamp(0.94rem, 1.14vw, 1.06rem);
+      line-height: 1.35;
       box-shadow: 5px 5px 0 rgba(17, 19, 26, 0.65);
     }
 
@@ -358,58 +461,58 @@
       color: #FFB5AE;
     }
 
-    .roadmap-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 0.95rem;
-      margin-top: 1.1rem;
-    }
-
-    .road-step {
+    /* Flag of Coimbra Heraldic Sticker Card */
+    .flag-sticker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
       background: var(--cream);
       color: var(--ink);
       border: 3px solid var(--ink);
       box-shadow: 6px 6px 0 var(--ink);
-      padding: 1.1rem 1rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.7rem;
-    }
-
-    .road-step:nth-child(even) {
-      transform: rotate(1.1deg);
-    }
-
-    .road-step:nth-child(odd) {
+      padding: 0.44rem 0.82rem 0.44rem 0.52rem;
+      margin-bottom: 0.5rem;
       transform: rotate(-1deg);
+      max-width: 100%;
+    }
+
+    .flag-sticker img {
+      height: 68px;
+      width: auto;
+      object-fit: contain;
+      border: 2px solid var(--ink);
+      cursor: zoom-in;
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    .flag-sticker-caption {
+      font-size: 0.8rem;
+      line-height: 1.28;
+    }
+
+    .flag-sticker-caption strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.12rem;
     }
 
     .road-num {
       font-family: var(--mono);
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       background: var(--red);
       color: var(--cream);
       display: inline-block;
-      padding: 0.15rem 0.5rem;
+      padding: 0.14rem 0.52rem;
       border: 2px solid var(--ink);
       align-self: flex-start;
     }
 
-    .road-step h3 {
-      font-family: var(--serif);
-      font-size: 1.25rem;
-      line-height: 1.12;
-    }
-
-    .road-step p {
-      font-size: 0.86rem;
-      line-height: 1.35;
-      color: #2B2D38;
-    }
-
-.poster-shot {
+    .poster-shot {
       position: relative;
       display: flex;
       flex-direction: column;
@@ -449,8 +552,8 @@
       box-shadow: 10px 10px 0 var(--ink);
       background: #090A0F;
       overflow: hidden;
-      height: 56vh;
-      max-height: 490px;
+      height: 54vh;
+      max-height: 475px;
     }
 
     .photo-collage-box img {
@@ -468,14 +571,14 @@
 
     .photo-badge {
       position: absolute;
-      left: 0.75rem;
-      bottom: 0.75rem;
+      left: 0.7rem;
+      bottom: 0.7rem;
       background: var(--cream);
       color: var(--ink);
       font-family: var(--mono);
       font-weight: 700;
-      font-size: 0.72rem;
-      padding: 0.25rem 0.6rem;
+      font-size: 0.7rem;
+      padding: 0.22rem 0.56rem;
       border: 2px solid var(--ink);
       box-shadow: 3px 3px 0 var(--ink);
     }
@@ -483,14 +586,14 @@
     .media-wrap {
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
+      gap: 0.6rem;
     }
 
     .video-stage {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      max-height: 55vh;
+      max-height: 53vh;
       background: #000;
       border: 4px solid var(--ink);
       box-shadow: 10px 10px 0 var(--red);
@@ -508,7 +611,6 @@
       display: block;
       background: #000;
     }
-
 
     .sub-overlay {
       position: absolute;
@@ -545,8 +647,8 @@
     .clip-btn {
       font-family: var(--mono);
       font-weight: 700;
-      font-size: 0.74rem;
-      padding: 0.36rem 0.75rem;
+      font-size: 0.73rem;
+      padding: 0.34rem 0.72rem;
       background: var(--cobalt-deep);
       color: var(--cream);
       border: 2px solid var(--ink);
@@ -562,24 +664,24 @@
     .trio-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1.1rem;
-      height: 50vh;
-      max-height: 430px;
+      gap: 1rem;
+      height: 36vh;
+      max-height: 325px;
     }
 
     .refs-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0.75rem 1.4rem;
-      font-size: 0.84rem;
-      line-height: 1.42;
+      gap: 0.5rem 1.2rem;
+      font-size: 0.77rem;
+      line-height: 1.34;
     }
 
     .refs-grid p {
       background: var(--cobalt-deep);
       border: 1.5px solid rgba(247, 245, 240, 0.22);
-      padding: 0.6rem 0.85rem 0.6rem 1.8rem;
-      text-indent: -1rem;
+      padding: 0.46rem 0.75rem 0.46rem 1.6rem;
+      text-indent: -0.9rem;
     }
 
     .slide-footer {
@@ -588,13 +690,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 0.7rem;
+      padding-top: 0.6rem;
       font-family: var(--mono);
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       color: rgba(247, 245, 240, 0.78);
       border-top: 1.5px dashed rgba(247, 245, 240, 0.24);
     }
-
 
     #srt-banner {
       position: fixed;
@@ -632,13 +733,13 @@
     #hud {
       position: fixed;
       right: 1.5rem;
-      bottom: 1rem;
+      bottom: 0.85rem;
       z-index: 45;
       display: flex;
       align-items: center;
       gap: 0.38rem;
       background: var(--ink);
-      padding: 0.35rem 0.55rem;
+      padding: 0.32rem 0.52rem;
       border: 2px solid var(--lime);
       box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.45);
     }
@@ -649,8 +750,8 @@
       color: var(--cream);
       font-family: var(--mono);
       font-weight: 700;
-      font-size: 0.73rem;
-      padding: 0.25rem 0.48rem;
+      font-size: 0.72rem;
+      padding: 0.23rem 0.46rem;
       cursor: pointer;
     }
 
@@ -666,7 +767,7 @@
     #notes-drawer {
       position: fixed;
       left: 1.5rem;
-      bottom: 3.6rem;
+      bottom: 3.4rem;
       width: min(520px, 90vw);
       background: var(--cream);
       color: var(--ink);
@@ -723,7 +824,7 @@
     @media print {
       @page { size: 16in 9in; margin: 0; }
       html, body { overflow: visible; height: auto; }
-      #hud, #notes-drawer, #progress-bar, #lightbox { display: none !important; }
+      #hud, #notes-drawer, #progress-bar, #lightbox, #srt-banner { display: none !important; }
       #deck { height: auto; }
       .slide {
         position: relative;
@@ -747,8 +848,8 @@
 
   <main id="deck">
 
-    <!-- 01 · CAPA -->
-    <section class="slide active" data-notes="Abertura (~35s): Situar o espetáculo Coimbra: The Best City to Live and to Love (Curso Bienal do TEUC, encenação de Hugo Inácio, maio de 2026) e o foco da fala: pensar a tradição de Coimbra como performance que regula corpos, gênero e turismo.">
+    <!-- 01 · ABERTURA -->
+    <section class="slide active" data-notes="Abertura (~40s): Apresente o espetáculo de criação coletiva do Curso Bienal do TEUC — dramaturgia, figurinos, cenário e improvisos ao vivo, com encenação e co-dramaturgia de Hugo Inácio (TdB, TAGV na MTU e arruada no Inopinado) — e seu olhar desde a produção (Micu, 2022, p. 19; Schechner, 2020, p. 12).">
       <div class="poster-blob" style="width: 44vw; height: 66vh; right: 2.5rem; top: 14vh; transform: rotate(-2deg); opacity: 0.92;"></div>
 
       <header class="slide-top">
@@ -763,159 +864,70 @@
             the best city to live and to love
           </div>
 
-          <p class="punchline" style="margin-top: 1.3rem;">
-            Tradição inventada, corpo bufônico e disputa da rua entre a caixa preta e a Baixa.
+          <p class="punchline" style="margin-top: 1.05rem;">
+            O que acontece quando uma cidade inteira precisa repetir o próprio cartão-postal — e um bando de bufões resolve estragar a pose?
           </p>
 
-          <div style="margin-top: 1.7rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
+          <div class="apa-quote dark-quote compact" style="max-width: 54ch; margin-top: 0.85rem;">
+            <blockquote>
+              ". . . performance studies employs a research methodology in which performance is at the same time event, theory and method."
+            </blockquote>
+            <div class="apa-ref"><span>(Micu, 2022, p. 19)</span></div>
+          </div>
+
+          <div style="margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.6rem;">
             <span class="cite-pill" style="background: var(--cream);">João Pedro Schwingel Carada</span>
-            <span class="cite-pill">Olhar desde a Produção (TEUC)</span>
+            <span class="cite-pill">TEUC · Palco &amp; Baixa (2026)</span>
+            <span class="cite-pill" style="background: var(--lime);">"Is" / "As" Performance (Schechner, 2020, p. 12)</span>
           </div>
         </div>
 
         <div class="poster-shot">
-          <img src="efcoimbra (19).jpg" data-fallback="efcoimbra (19).jpeg" alt="Cartaz Coimbra: The Best City to Live and to Love — Design gráfico de Maria Vitória do Valle" class="zoomable" />
+          <img src="efcoimbra (19).jpg" data-fallbacks="efcoimbra (19).jpeg|efcoimbra (19).JPG" alt="Cartaz Coimbra: The Best City to Live and to Love — Design gráfico de Maria Vitória do Valle" class="zoomable" />
           <span class="poster-credit">Cartaz · Design gráfico: Maria Vitória do Valle</span>
         </div>
       </div>
 
       <footer class="slide-footer">
-        <span>Curso Bienal do TEUC 2025/2026 · Encenação: Hugo Inácio · Design gráfico: Maria Vitória do Valle</span>
-        <span>01 / 16</span>
+        <span>Curso Bienal do TEUC 2025/2026 · Criação coletiva · Encenação: Hugo Inácio · Design: Maria Vitória do Valle</span>
+        <span>01 / 14</span>
       </footer>
     </section>
 
-    <!-- 02 · RESUMO GERAL (PERGUNTA CENTRAL) -->
-    <section class="slide" data-notes="Resumo parte 1 (~40s): Em uma frase só, entregar a tese central antes de abrir o mapa dos 5 pontos.">
+    <!-- 02 · O GANCHO: A CIDADE-SOUVENIR NA BAIXA -->
+    <section class="slide" data-notes="Gancho (~1min25s): Rodar Parte 1 (15s) e Parte 2 (12s). Não precisa ler as citações em inglês: aponte para Hobsbawm (King's College, Cambridge, 1918), Schechner (proto-performance e make-belief turístico na Baixa) e Westerman (o vídeo promocional já produzindo a própria performance).">
       <header class="slide-top">
-        <span class="section-sticker red">00 · Resumo Geral</span>
-        <span class="top-meta">A Pergunta Central</span>
+        <span class="section-sticker sky">O Cartão-Postal</span>
+        <span class="top-meta">Baixa de Coimbra · Vídeo Promocional</span>
       </header>
 
-      <div class="slide-body center-stage">
-        <div class="sticker-card" style="transform: rotate(-0.8deg); padding: 2.2rem 2.5rem;">
-          <p style="font-family: var(--mono); font-weight: 700; font-size: 0.85rem; color: var(--red); text-transform: uppercase; margin-bottom: 0.6rem;">
-            Problema de Pesquisa
-          </p>
-          <h2 style="color: var(--ink); margin-bottom: 0.9rem;">
-            Como a "tradição" de Coimbra se performa no corpo e na vitrine turística — e como o <span class="hl-red">bufão</span> curto-circuita esse roteiro?
-          </h2>
-          <p style="font-size: 1.15rem; line-height: 1.45; color: #2D303D;">
-            Em vez de um relatório de montagem, lemos <strong>vídeo promocional, ensaio, palco e arruada</strong> como camadas ativas da mesma performance.
-          </p>
-          <span class="cite-pill">(Giannachi &amp; Westerman, 2018)</span>
-        </div>
-      </div>
-
-      <footer class="slide-footer">
-        <span>Resumo da fala antes do percurso ponto a ponto</span>
-        <span>02 / 16</span>
-      </footer>
-    </section>
-
-    <!-- 03 · RESUMO GERAL (MAPA EM 5 PASSOS) -->
-    <section class="slide" data-notes="Resumo parte 2 (~40s): Passar o olho rapidamente nos 5 movimentos da apresentação para a banca saber exatamente para onde você está indo.">
-      <header class="slide-top">
-        <span class="section-sticker red">00 · Resumo Geral</span>
-        <span class="top-meta">O Percurso em 5 Passos</span>
-      </header>
-
-      <div class="slide-body">
+      <div class="slide-body cols-split">
         <div>
-          <h2>Mapa da <span class="hl-lime">Apresentação</span></h2>
-          <div class="roadmap-grid">
-            <div class="road-step">
-              <span class="road-num">01</span>
-              <h3>Produção &amp; Arquivo</h3>
-              <p>O vídeo e os bastidores como parte viva da obra.</p>
-            </div>
-            <div class="road-step">
-              <span class="road-num">02</span>
-              <h3>Cidade-Postal</h3>
-              <p>Turismo pop na Baixa vs. violência de Cindazunda.</p>
-            </div>
-            <div class="road-step">
-              <span class="road-num">03</span>
-              <h3>Praxe &amp; Fado</h3>
-              <p>Hierarquia, docilização e fronteira masculina.</p>
-            </div>
-            <div class="road-step">
-              <span class="road-num">04</span>
-              <h3>Cena Bufônica</h3>
-              <p>Falsa vênia, corpo baixo e <em>casting</em> ao vivo.</p>
-            </div>
-            <div class="road-step">
-              <span class="road-num">05</span>
-              <h3>Rainha Bufa</h3>
-              <p>Da caixa preta para a calçada da Baixa.</p>
-            </div>
+          <h2 style="margin-bottom: 0.5rem;">"It's Magical!": Que Coimbra é essa <span class="hl-red">na vitrine</span>?</h2>
+          <p class="lead-note" style="margin-bottom: 0.5rem;">
+            De Cambridge (1918) a <em>Hogwarts</em> na Baixa: a tradição vira máquina de <em>make-belief</em> turístico — e o vídeo já atua como <em>proto-performance</em>.
+          </p>
+
+          <div class="apa-quote compact">
+            <blockquote>
+              "‘Traditions’ which appear or claim to be old are often quite recent in origin and sometimes invented. . . . like the annual Festival of Nine Lessons and Carols in the chapel of King’s College, Cambridge . . ."
+            </blockquote>
+            <div class="apa-ref"><span>(Hobsbawm, 1983/2013, p. 1)</span></div>
           </div>
-        </div>
-      </div>
 
-      <footer class="slide-footer">
-        <span>Horizonte: Comunicação oral (11/12/2026) → Artigo final (28/01/2027)</span>
-        <span>03 / 16</span>
-      </footer>
-    </section>
+          <div class="apa-quote compact lime-bar">
+            <blockquote>
+              "Make believe performances maintain a clearly marked boundary between the world of the performance and everyday reality. Make belief performances intentionally blur or sabotage that boundary."
+            </blockquote>
+            <div class="apa-ref"><span>(Schechner, 2020, p. 16)</span></div>
+          </div>
 
-    <!-- 04 · SECÇÃO 1: METODOLOGIA & DOCUMENTAÇÃO -->
-    <section class="slide" data-notes="Ponto 1 (~1min10s): Posicionar seu olhar desde a produção no TEUC. Usar Giannachi & Westerman (2018) para defender que promo e vídeo de ensaio não são sobra documental, e Kershaw (1999) sobre o limite do edifício teatral.">
-      <header class="slide-top">
-        <span class="section-sticker">01 · Metodologia</span>
-        <span class="top-meta">Produção e Documentação</span>
-      </header>
-
-      <div class="slide-body cols-split">
-        <div>
-          <h2>Olhar de dentro <span class="hl-lime">sem virar relatório</span></h2>
-          <ul class="short-points">
-            <li>
-              <strong>Posição de produção:</strong> circular entre Teatro de Bolso, TAGV e rua muda quem é confrontado.
-            </li>
-            <li>
-              <strong>Documentação performativa:</strong> vídeo promocional e câmera em cena <em>produzem</em> a obra, não só a registram.
-              <div><span class="cite-pill">(Giannachi &amp; Westerman, 2018)</span></div>
-            </li>
-            <li class="red-accent">
-              <strong>Fora da moldura:</strong> escapar da domesticação do teatro bem-comportado.
-              <div><span class="cite-pill">(Kershaw, 1999)</span></div>
-            </li>
-          </ul>
-        </div>
-
-        <div class="photo-collage-box" style="transform: rotate(1deg);">
-          <img src="efcoimbra (5).jpg" data-fallback="efcoimbra (5).jpeg" alt="Coro de bufões no TAGV (MTU) — Foto de João Duarte" class="zoomable" />
-          <span class="photo-badge">TAGV (MTU) · Foto: João Duarte</span>
-        </div>
-      </div>
-
-      <footer class="slide-footer">
-        <span>Secção 01 · Foto: João Duarte (apresentação no TAGV no âmbito da MTU)</span>
-        <span>04 / 16</span>
-      </footer>
-    </section>
-
-    <!-- 05 · SECÇÃO 2 (PARTE A): CIDADE-VITRINE & PROMO -->
-    <section class="slide" data-notes="Ponto 2A (~1min20s): Tocar Parte 1A (15s) e Parte 1B (12s) do vídeo promocional. Mostrar a Baixa virando parque temático entre 'EU AMO COIMBRA', Fado, Shakespeare e Hogwarts. Citar Hobsbawm e Certeau.">
-      <header class="slide-top">
-        <span class="section-sticker sky">02 · Cidade-Postal</span>
-        <span class="top-meta">Parte 1/2 · Turismo e Tradição Inventada</span>
-      </header>
-
-      <div class="slide-body cols-split">
-        <div>
-          <h2>"It's Magical!": Coimbra como <span class="hl-red">Souvenir Pop</span></h2>
-          <ul class="short-points">
-            <li>
-              <strong>Tradição reciclada:</strong> capa e batina lida como <em>Hogwarts</em> ao lado de um Shakespeare inventado.
-              <div><span class="cite-pill">(Hobsbawm, 1983/2013, p. 1)</span></div>
-            </li>
-            <li class="red-accent">
-              <strong>Baixa-vitrine:</strong> casas de câmbio, ATMs e estátuas de Fado ordenam a rua para consumo rápido.
-              <div><span class="cite-pill">(Certeau, 1984)</span></div>
-            </li>
-          </ul>
+          <div class="apa-quote compact dark-quote">
+            <blockquote>
+              ". . . uses of documentation rooted in modes of museum, artistic, and scholarly practice in fact produce ideas about what constitutes performance in the first place."
+            </blockquote>
+            <div class="apa-ref"><span>(Westerman, 2018, p. 2)</span></div>
+          </div>
         </div>
 
         <div class="media-wrap">
@@ -933,29 +945,47 @@
       </div>
 
       <footer class="slide-footer">
-        <span>Secção 02 · Vídeo promocional: Maria Vitória do Valle (2026)</span>
-        <span>05 / 16</span>
+        <span>Vídeo promocional: Maria Vitória do Valle (2026) · Proto-performance: Schechner (2020, p. 39) · Espaço estratégico: Certeau (1980/1984, p. 36)</span>
+        <span>02 / 14</span>
       </footer>
     </section>
 
-    <!-- 06 · SECÇÃO 2 (PARTE B): MITO DE CINDAZUNDA -->
-    <section class="slide" data-notes="Ponto 2B (~1min10s): Dar play em VE Parte 1.mp4 (30s). Contrastar a doçura turística do slide anterior com a lenda fundadora do brasão de Coimbra: Cindazunda trocada pela paz e gritando 'Quero morrer já!'.">
+    <!-- 03 · O AVESSO DO POSTAL: BANDEIRA DE COIMBRA E CINDAZUNDA -->
+    <section class="slide" data-notes="Passo seguinte (~1min15s): Apontar para a Bandeira Oficial de Coimbra. Conectar a continuidade fictícia (Hobsbawm, p. 2) da lenda seiscentista de Cindazunda ao conceito de restored behavior em Schechner (2020, p. 10: a fonte original perdida ou contradita enquanto é honrada). Tocar VE Parte 1.mp4 (30s) até 'Quero morrer já!'.">
       <header class="slide-top">
-        <span class="section-sticker sky">02 · Cidade-Postal</span>
-        <span class="top-meta">Parte 2/2 · O Mito Fundador de Cindazunda</span>
+        <span class="section-sticker sky">O Avesso do Postal</span>
+        <span class="top-meta">Bandeira e Brasão Oficial de Coimbra</span>
       </header>
 
       <div class="slide-body cols-split">
         <div>
-          <h2>O Brasão da <span class="hl-lime">"Paz e Aliança"</span> Desmontado</h2>
-          <ul class="short-points">
-            <li>
-              <strong>A lenda oficial:</strong> derrotado, o rei entrega a filha ao invasor e pinta Cindazunda grata entre a serpente e o leão.
-            </li>
-            <li class="red-accent">
-              <strong>O colapso em cena:</strong> a princesa estática desaba no palco gritando <em>"Quero morrer já!"</em> — a harmonia cívica nasce da captura do corpo feminino.
-            </li>
-          </ul>
+          <h2 style="margin-bottom: 0.55rem;">O que esconde a <span class="hl-lime">"Paz e Aliança"</span> do brasão?</h2>
+
+          <div class="flag-sticker">
+            <img src="bandeira Coimbra.png" data-fallbacks="bandeira Coimbra.jpg|bandeira Coimbra.jpeg|bandeira Coimbra.webp|bandeira coimbra.png|bandeira coimbra.jpg" alt="Bandeira e brasão oficial de Coimbra com Cindazunda entre o leão e a serpente" class="zoomable" />
+            <div class="flag-sticker-caption">
+              <strong>Bandeira de Coimbra (clique p/ ampliar)</strong>
+              Cindazunda entre o leão e a serpente: lenda dos séc. XVI–XVII projetada sobre o séc. V.
+            </div>
+          </div>
+
+          <div class="apa-quote compact lime-bar">
+            <blockquote>
+              "However, insofar as there is such reference to a historic past, the peculiarity of ‘invented’ traditions is that the continuity with it is largely factitious."
+            </blockquote>
+            <div class="apa-ref"><span>(Hobsbawm, 1983/2013, p. 2)</span></div>
+          </div>
+
+          <div class="apa-quote compact dark-quote">
+            <blockquote>
+              "The original ‘truth’ or ‘source’ of the behavior may not be known, or may be lost, ignored, or contradicted – even while that truth or source is being honored."
+            </blockquote>
+            <div class="apa-ref"><span>(Schechner, 2020, p. 10)</span></div>
+          </div>
+
+          <p class="lead-note" style="margin-top: 0.5rem; margin-bottom: 0; font-size: 0.96rem;">
+            Em cena, a princesa entregue como moeda de paz rompe a pose heráldica aos gritos de <strong>"Quero morrer já!"</strong>
+          </p>
         </div>
 
         <div class="media-wrap">
@@ -969,26 +999,34 @@
       </div>
 
       <footer class="slide-footer">
-        <span>Secção 02 · Ensaio geral (04/05/2026) — Painel 1</span>
-        <span>06 / 16</span>
+        <span>Ensaio geral (04/05/2026) · Comportamento restaurado (Schechner, 2020, p. 10) e desmontagem cênica de Cindazunda</span>
+        <span>03 / 14</span>
       </footer>
     </section>
 
-    <!-- 07 · SECÇÃO 3 (PARTE A): DOUTORES VS. FUTRICAS -->
-    <section class="slide" data-notes="Ponto 3A (~50s): Entrar na tradição académica com Elísio Estanque (2016). Um ponto só, direto: como Coimbra criou uma casta estudantil ('doutores') separada da cidade popular ('futricas').">
+    <!-- 04 · DA LENDA AO QUOTIDIANO: DOUTORES E FUTRICAS -->
+    <section class="slide" data-notes="Conectar mito e presente (~50s): A tradição sobrevive porque é transmitida de corpo a corpo (Micu, 2022, p. 2). A citação literal de Elísio Estanque (p. 37) sustenta na tela a divisão entre 'académicos' e 'futricas' e o tratamento quotidiano por 'doutores' ou 'meninos'.">
       <header class="slide-top">
-        <span class="section-sticker">03 · Tradição Académica &amp; Fado</span>
-        <span class="top-meta">Parte 1/3 · Castas Urbanas</span>
+        <span class="section-sticker">A Cidade Dividida</span>
+        <span class="top-meta">Hierarquia no Quotidiano</span>
       </header>
 
       <div class="slide-body cols-equal">
         <div>
-          <h2>"Doutores" vs. <span class="hl-red">"Futricas"</span></h2>
-          <p class="punchline">
-            Sede da única universidade portuguesa até 1911, Coimbra colou o estudante a um estatuto fidalgo — autorizado a todos os "excessos" diante da deferência popular.
-          </p>
-          <div style="margin-top: 0.9rem;">
-            <span class="cite-pill">(Estanque, 2016, pp. 36–37)</span>
+          <h2>Isso ficou no passado? <span class="hl-red">"Doutores" vs. "Futricas"</span></h2>
+
+          <div class="apa-quote">
+            <blockquote>
+              "Até há cem anos, em Coimbra, ser ‘estudante’ era sinónimo de ser ‘doutor’ . . . investido de um estatuto superior que supostamente lhe poderia legitimar todo o tipo de comportamentos e ‘excessos’."
+            </blockquote>
+            <div class="apa-ref"><span>(Estanque, 2016, p. 37)</span></div>
+          </div>
+
+          <div class="apa-quote dark-quote">
+            <blockquote>
+              "Ainda hoje muita gente de Coimbra, como por exemplo funcionários da Universidade ou trabalhadores com menor instrução, se costuma dirigir aos estudantes tratando-os de ‘doutores’ ou de ‘meninos’."
+            </blockquote>
+            <div class="apa-ref"><span>(Estanque, 2016, p. 37)</span></div>
           </div>
         </div>
 
@@ -999,89 +1037,173 @@
       </div>
 
       <footer class="slide-footer">
-        <span>Secção 03 · Foto: João Duarte (apresentação no TAGV no âmbito da MTU)</span>
-        <span>07 / 16</span>
+        <span>Foto: João Duarte (TAGV / MTU) · Transmissão corporal da tradição ("body to body"): Micu (2022, p. 2)</span>
+        <span>04 / 14</span>
       </footer>
     </section>
 
-    <!-- 08 · SECÇÃO 3 (PARTE B): PRAXE, RES NULLIUS E CORPO DÓCIL -->
-    <section class="slide" data-notes="Ponto 3B (~1min): Contrapor Turner (communitas horizontal) ao que Estanque mostra na praxe real: o caloiro tratado como besta (res nullius) e docilizado pelo medo de ficar de fora.">
+    <!-- 05 · O ARGUMENTO DA PRAXE DESMONTADO -->
+    <section class="slide" data-notes="Contraste direto (~1min): À esquerda, a promessa liminar em Victor Turner (communitas) e a lente da performatividade corporal em Andreea Micu (2022, p. 58). À direita, o que a praxe realmente faz segundo Nunes/Estanque: o caloiro como res nullius e a docilização dos corpos.">
       <header class="slide-top">
-        <span class="section-sticker">03 · Tradição Académica &amp; Fado</span>
-        <span class="top-meta">Parte 2/3 · Ritual de Submissão</span>
+        <span class="section-sticker">O Rito pelo Avesso</span>
+        <span class="top-meta">Integração ou Docilização?</span>
       </header>
 
       <div class="slide-body cols-equal">
-        <div class="sticker-card cobalt-card" style="transform: rotate(-1deg);">
-          <p style="font-family: var(--mono); font-size: 0.78rem; color: var(--lime); text-transform: uppercase;">A Promessa Ritual</p>
-          <h3 style="font-family: var(--serif); font-size: 1.9rem; margin: 0.4rem 0;">Liminaridade &amp; <em>Communitas</em></h3>
-          <p style="font-size: 1.05rem; line-height: 1.42;">
-            Suspensão temporária de <em>status</em> capaz de criar laços horizontais e igualitários entre iniciados.
-          </p>
-          <span class="cite-pill">(Turner, 1969/1974)</span>
+        <div class="sticker-card cobalt-card" style="transform: rotate(-0.9deg);">
+          <p style="font-family: var(--mono); font-size: 0.76rem; color: var(--lime); text-transform: uppercase;">A Promessa Ritual · Communitas &amp; Corpo</p>
+          <h3 style="font-family: var(--serif); font-size: 1.55rem; margin: 0.25rem 0 0.45rem;">"É para integrar todo mundo"</h3>
+
+          <div class="apa-quote compact lime-bar" style="margin-top: 0;">
+            <blockquote>
+              "As entidades liminares não se situam aqui nem lá; estão no meio e entre as posições atribuídas e ordenadas pela lei, pelos costumes, convenções e cerimonial. . . . Os neófitos tendem a criar entre si uma intensa camaradagem e igualitarismo."
+            </blockquote>
+            <div class="apa-ref"><span>(Turner, 1969/1974, pp. 117–118)</span></div>
+          </div>
+
+          <div class="apa-quote compact sky-bar">
+            <blockquote>
+              ". . . performativity is a useful theoretical tool in understanding how social norms are both materialized and contested on the body through repetition."
+            </blockquote>
+            <div class="apa-ref"><span>(Micu, 2022, p. 58)</span></div>
+          </div>
         </div>
 
-        <div class="sticker-card" style="transform: rotate(1.2deg);">
-          <p style="font-family: var(--mono); font-size: 0.78rem; font-weight: 700; color: var(--red); text-transform: uppercase;">A Prática Praxista</p>
-          <h3 style="font-family: var(--serif); font-size: 1.9rem; margin: 0.4rem 0;">O Caloiro como <em>Res Nullius</em></h3>
-          <p style="font-size: 1.05rem; line-height: 1.42;">
-            "Morte simbólica" do novato ("animal, besta") e docilização corporal: só pertence quem se submete à hierarquia.
-          </p>
-          <span class="cite-pill">(Estanque, 2016, pp. 64–66, 115–117)</span>
+        <div class="sticker-card" style="transform: rotate(0.9deg);">
+          <p style="font-family: var(--mono); font-size: 0.76rem; font-weight: 700; color: var(--red); text-transform: uppercase;">O Que Se Performa no Corpo · Praxe</p>
+          <h3 style="font-family: var(--serif); font-size: 1.55rem; margin: 0.25rem 0 0.45rem;"><em>Res Nullius</em> e Corpo Dócil</h3>
+
+          <div class="apa-quote compact" style="margin-top: 0; background: #ECE8DF;">
+            <blockquote>
+              ". . . considerado juridicamente ‘res nullius’, animal, besta . . . o caloiro não passava a ser membro da comunidade porque se matriculava oficialmente na UC, mas sim porque a Sociedade Tradicional Académica dele se apropriava."
+            </blockquote>
+            <div class="apa-ref"><span>(Nunes, 2004, citado por Estanque, 2016, pp. 64–65)</span></div>
+          </div>
+
+          <div class="apa-quote compact dark-quote">
+            <blockquote>
+              ". . . a vigilância e docilização dos corpos são sempre mecanismos que veiculam um poder destinado a formatar a mente."
+            </blockquote>
+            <div class="apa-ref"><span>(Estanque, 2016, p. 117)</span></div>
+          </div>
         </div>
       </div>
 
       <footer class="slide-footer">
-        <span>Secção 03 · Tradição Académica, Praxe e Fado de Coimbra</span>
-        <span>08 / 16</span>
+        <span>Ordem ritual codificada (Schechner, 2020, p. 99) e hierarquia universitária (Estanque, 2016, pp. 115–117)</span>
+        <span>05 / 14</span>
       </footer>
     </section>
 
-    <!-- 09 · SECÇÃO 3 (PARTE C): FADO DE COIMBRA E SEXISMO -->
-    <section class="slide" data-notes="Ponto 3C (~55s): Atender diretamente à sugestão do professor sobre o Fado de Coimbra usando o caso Cristina Cruz relatado por Estanque (2016, pp. 118-119): atacada por ser mulher e por não ser estudante da UC.">
+    <!-- 06 · E NA "ALTA TRADIÇÃO"? O CASO DO FADO -->
+    <section class="slide" data-notes="Antecipar objeção (~55s): 'Mas o Fado de Coimbra é poesia pura, diferente da praxe.' Mostrar na citação literal de Estanque (p. 119) o ataque à cantora Cristina Cruz por ser mulher e não ser estudante da UC.">
       <header class="slide-top">
-        <span class="section-sticker">03 · Tradição Académica &amp; Fado</span>
-        <span class="top-meta">Parte 3/3 · Fronteira Sonora e de Gênero</span>
+        <span class="section-sticker">A Fronteira da Voz</span>
+        <span class="top-meta">E fora da praxe? O Fado de Coimbra</span>
       </header>
 
       <div class="slide-body center-stage">
-        <h2>Quem Pode Cantar <span class="hl-lime">Coimbra</span>?</h2>
+        <h2>"Mas o Fado é diferente..." <span class="hl-lime">Será?</span></h2>
 
-        <div class="sticker-card red-card" style="transform: rotate(0.7deg); margin-top: 0.4rem;">
-          <p style="font-family: var(--mono); font-weight: 700; font-size: 0.82rem; text-transform: uppercase; opacity: 0.9;">
-            O Caso Cristina Cruz no Fado de Coimbra
-          </p>
-          <p style="font-family: var(--serif); font-size: clamp(1.45rem, 2.3vw, 2.05rem); line-height: 1.25; margin: 0.65rem 0;">
-            Ao gravar Fado de Coimbra com o grupo Guitarras de Coimbra, foi acusada de "aviltar" a tradição por dois crimes simbólicos: <u>ser mulher</u> e <u>não ser estudante da UC</u>.
-          </p>
-          <span class="cite-pill" style="background: var(--cream);">(Estanque, 2016, pp. 86, 118–119)</span>
+        <div class="apa-quote" style="transform: rotate(0.5deg); padding: 1.15rem 1.4rem;">
+          <blockquote style="font-size: clamp(1.08rem, 1.45vw, 1.32rem); line-height: 1.4;">
+            "Os defensores da ‘pureza’ das tradições argumentavam que tal ousadia era ‘deplorável’ porque o referido género musical sempre foi interpretado por homens. . . . uma agravante devido ao facto de Cristina Cruz não ser estudante da UC . . ."
+          </blockquote>
+          <div class="apa-ref"><span>(Estanque, 2016, p. 119)</span></div>
+        </div>
+
+        <div class="apa-quote dark-quote" style="transform: rotate(-0.5deg);">
+          <blockquote>
+            ". . . visível por exemplo nas letras das baladas, nas serenatas e noutros rituais da vida estudantil onde sobressaía a presença dominante de um ethos marcado pela virilidade e pelo sexismo."
+          </blockquote>
+          <div class="apa-ref"><span>(Estanque, 2016, p. 86)</span></div>
         </div>
       </div>
 
       <footer class="slide-footer">
-        <span>Mesma regra da praxe: policiamento de gênero e pertença institucional</span>
-        <span>09 / 16</span>
+        <span>Na praxe ou na serenata, a alfândega simbólica é a mesma: quem tem corpo e vínculo autorizados para encarnar Coimbra?</span>
+        <span>06 / 14</span>
       </footer>
     </section>
 
-    <!-- 10 · SECÇÃO 4 (PARTE A): FALSA VÊNIA & SÁTIRA INSTITUCIONAL -->
-    <section class="slide" data-notes="Ponto 4A (~1min15s): Tocar VE Parte 2.mp4 (41s). O espetáculo começa agradecendo histericamente à DGArtes, ao TAGV e ao próprio TEUC antes de todos caírem de joelhos gritando 'eu sou um merda e faço tudo que vocês quiserem'.">
+    <!-- 07 · A VIRADA: COMO RESPONDER DE DENTRO DO TEUC? -->
+    <section class="slide" data-notes="A virada (~55s): Seu lugar como producer no performance quadrilogue (Schechner, 2020, p. 60) levando a obra do TdB ao TAGV e à Baixa. Aponte para Kershaw (p. 31: edifício teatral disciplinar) e Schechner (p. 55: 'No performance is an island' — larger contexts).">
       <header class="slide-top">
-        <span class="section-sticker red">04 · Cena Bufônica</span>
-        <span class="top-meta">Parte 1/3 · Anti-Apresentação</span>
+        <span class="section-sticker red">O Dilema de Dentro</span>
+        <span class="top-meta">Produção · TdB → TAGV → Rua</span>
       </header>
 
       <div class="slide-body cols-split">
         <div>
-          <h2>Falsa Vênia e <span class="hl-lime">Curto-Circuito</span> Institucional</h2>
-          <ul class="short-points">
-            <li>
-              <strong>Aplauso antes da peça:</strong> recusa do "teatro bem comportadinho" e do português normativo.
-            </li>
-            <li class="red-accent">
-              <strong>Subserviência escancarada:</strong> gritos à <em>DGArtes</em>, <em>TAGV</em> e <em>TEUC</em> até o coro cair de joelhos repetindo: <em>"Eu sou um merda e faço tudo que vocês quiserem!"</em>
+          <h2 style="margin-bottom: 0.55rem;">Como provocar essa cidade <span class="hl-lime">de dentro da Universidade</span>?</h2>
+
+          <div class="apa-quote compact">
+            <blockquote>
+              ". . . a theatre building is not so much the empty space of the creative artist, nor a democratic institution of free speech, but rather a kind of social engine that helps to drive an unfair system of privilege."
+            </blockquote>
+            <div class="apa-ref"><span>(Kershaw, 1999, p. 31)</span></div>
+          </div>
+
+          <div class="apa-quote compact dark-quote">
+            <blockquote>
+              "No performance is an island. What goes on at the center – the event itself – affects and is affected by concentric circles of activities and interests."
+            </blockquote>
+            <div class="apa-ref"><span>(Schechner, 2020, p. 55)</span></div>
+          </div>
+
+          <ul class="short-points" style="margin-top: 0.6rem;">
+            <li class="red-accent" style="padding: 0.6rem 0.9rem;">
+              <strong>O lugar de <em>producer</em> no TEUC (1938):</strong> mudar o <em>larger context</em> (TdB → TAGV → Baixa) transformava por completo quem estava em risco no encontro.
             </li>
           </ul>
+        </div>
+
+        <div class="photo-collage-box" style="transform: rotate(1deg);">
+          <img src="efcoimbra (5).jpg" data-fallback="efcoimbra (5).jpeg" alt="Coro de bufões no TAGV (MTU) — Foto de João Duarte" class="zoomable" />
+          <span class="photo-badge">TAGV (MTU) · Foto: João Duarte</span>
+        </div>
+      </div>
+
+      <footer class="slide-footer">
+        <span>Foto: João Duarte (TAGV / MTU) · Performance quadrilogue e larger contexts: Schechner (2020, pp. 54–55, 60)</span>
+        <span>07 / 14</span>
+      </footer>
+    </section>
+
+    <!-- 08 · O BUFÃO NO PALCO: FALSA VÊNIA -->
+    <section class="slide" data-notes="A arma do bufão (~1min15s): Tocar VE Parte 2.mp4 (41s). Kershaw (p. 32) mostra o mercado teatral domesticado; o bufão responde operando por 'repetição com diferença crítica' (Micu, 2022, p. 47, via Hutcheon) ao exagerar a servidão a DGArtes, TAGV e TEUC.">
+      <header class="slide-top">
+        <span class="section-sticker red">Curto-Circuito</span>
+        <span class="top-meta">A Arma do Bufão no Prólogo</span>
+      </header>
+
+      <div class="slide-body cols-split">
+        <div>
+          <h2 style="margin-bottom: 0.45rem;">Agradecer até ficar <span class="hl-lime">insuportável</span></h2>
+          <p class="lead-note" style="margin-bottom: 0.45rem;">
+            Em vez de fingir pureza fora do sistema, o prólogo repete e deforma a vênia institucional (<em>DGArtes, TAGV, TEUC</em>) até o elenco cair de joelhos.
+          </p>
+
+          <div class="apa-quote compact">
+            <blockquote>
+              ". . . the theatre estate . . . has transformed itself into a disciplinary market-place devoted to the systematic evacuation or diffusion of disruptive agencies, oppositional voices and radical programmes . . ."
+            </blockquote>
+            <div class="apa-ref"><span>(Kershaw, 1999, p. 32)</span></div>
+          </div>
+
+          <div class="apa-quote compact lime-bar">
+            <blockquote>
+              "The success of such performances lies in a skilful balance between repeating the original behaviour with enough similarity as to make it recognizable, while introducing enough distortion as to make it comedic."
+            </blockquote>
+            <div class="apa-ref"><span>(Micu, 2022, p. 47)</span></div>
+          </div>
+
+          <div class="apa-quote compact dark-quote">
+            <blockquote>
+              "Quero agradecer aos patrocínios da DGArtes! Teatro Académico de Gil Vicente! . . . Ao TEUC! Faço tudo que vocês quiserem, porque eu sou um merda e faço tudo que vocês quiserem!"
+            </blockquote>
+            <div class="apa-ref"><span>(TEUC, 2026, Prólogo — criação coletiva e improviso)</span></div>
+          </div>
         </div>
 
         <div class="media-wrap">
@@ -1095,27 +1217,39 @@
       </div>
 
       <footer class="slide-footer">
-        <span>Secção 04 · Ensaio geral (04/05/2026) — Prólogo</span>
-        <span>10 / 16</span>
+        <span>Ensaio geral (04/05/2026) · Criação coletiva e improviso ao vivo · Paródia crítica (Micu, 2022, p. 47)</span>
+        <span>08 / 14</span>
       </footer>
     </section>
 
-    <!-- 11 · SECÇÃO 4 (PARTE B): CORPO BAIXO VS. CORPO CLÁSSICO -->
-    <section class="slide" data-notes="Ponto 4B (~45s): Slide visual rápido com efcoimbra (6).jpg e efcoimbra (2).jpg para cravar o conceito de 'corpo baixo' bakhtiniano citado em Estanque (2016, p. 60).">
+    <!-- 09 · CORPO BAIXO CONTRA A CAPA PRETA -->
+    <section class="slide" data-notes="Passagem visual incisiva (~35s): As duas fotos de João Duarte no TAGV lado a lado com Estanque (p. 60, via Bakhtin) sobre o 'corpo baixo' e Micu (2022, p. 63, via Muñoz) sobre a estética queer do fracasso contra a pose normativa.">
       <header class="slide-top">
-        <span class="section-sticker red">04 · Cena Bufônica</span>
-        <span class="top-meta">Parte 2/3 · Grotesco Carnavalesco</span>
+        <span class="section-sticker red">Corpo Grotesco</span>
+        <span class="top-meta">Riso Físico contra a Pose Solene</span>
       </header>
 
       <div class="slide-body cols-split">
         <div>
-          <h2>"Corpo Baixo" contra <span class="hl-red">Corpo Solene</span></h2>
-          <p class="punchline">
-            Enchimentos, desproporção e corpos de quatro no chão corroem pelo riso a simetria monumental da tradição académica e religiosa.
-          </p>
-          <div style="margin-top: 0.85rem;">
-            <span class="cite-pill">(Estanque, 2016, p. 60, via Bakhtin)</span>
+          <h2 style="margin-bottom: 0.55rem;">O "Corpo Baixo" contra o <span class="hl-red">Monumento</span></h2>
+
+          <div class="apa-quote compact">
+            <blockquote>
+              "O ‘corpo baixo’ da impureza, da desproporção, está em oposição ao ‘corpo clássico’, que é estético, bonito, simétrico. A visão corrosiva e satírica do mundo e da sua moral conservadora encontra na ironia e no grotesco um obstáculo desconcertante."
+            </blockquote>
+            <div class="apa-ref"><span>(Estanque, 2016, p. 60)</span></div>
           </div>
+
+          <div class="apa-quote compact dark-quote">
+            <blockquote>
+              "Muñoz talked about a ‘queer aesthetic of failure’ . . . its refusal of the ‘normal’ and its desire to escape from it, where ‘normal’ stands in as capitalist exploitation and conformity to heteronormativity."
+            </blockquote>
+            <div class="apa-ref"><span>(Micu, 2022, p. 63)</span></div>
+          </div>
+
+          <p class="lead-note" style="margin-top: 0.6rem; margin-bottom: 0;">
+            Figurinos e cena de criação coletiva — enchimentos tortos, barrigas postiças e corpos no chão — corroem a pose solene da tradição.
+          </p>
         </div>
 
         <div style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 0.9rem;">
@@ -1131,35 +1265,35 @@
       </div>
 
       <footer class="slide-footer">
-        <span>Secção 04 · Fotos: João Duarte (apresentação no TAGV no âmbito da MTU)</span>
-        <span>11 / 16</span>
+        <span>Fotos: João Duarte (TAGV / MTU) · Corpo baixo (Estanque, 2016, p. 60) e estética queer do fracasso (Micu, 2022, p. 63)</span>
+        <span>09 / 14</span>
       </footer>
     </section>
 
-    <!-- 12 · SECÇÃO 4 (PARTE C): CASTING AO VIVO E PROJEÇÃO -->
-    <section class="slide" data-notes="Ponto 4C (~1min): Mostrar efcoimbra (3).jpg (e VE Parte 3.mp4 caso esteja na pasta). A câmera ao vivo julga e projeta o rosto da atriz enquanto ela ironiza que os papéis de uma mulher são ser esposa ou mãe de alguém.">
+    <!-- 10 · CASTING AO VIVO: QUEM CABE NO PAPEL? -->
+    <section class="slide" data-notes="Casting ao vivo (~55s): A frase da própria atriz Linda-Inês Bertelo (vale ler em voz alta!) cruzada com a citação de Westerman (2018, p. 2) sobre a indivisibilidade entre performance e registro quando a câmera opera dentro da própria ação.">
       <header class="slide-top">
-        <span class="section-sticker red">04 · Cena Bufônica</span>
-        <span class="top-meta">Parte 3/3 · Casting e Vídeo em Tempo Real</span>
+        <span class="section-sticker red">Arquivo em Ato</span>
+        <span class="top-meta">Câmera ao Vivo no Microfone</span>
       </header>
 
       <div class="slide-body cols-split">
         <div>
-          <h2>Câmera ao Vivo: <span class="hl-lime">Arquivo em Ato</span></h2>
+          <h2>Quem passa no <span class="hl-lime">casting</span> da cidade?</h2>
 
-          <div class="sticker-card" style="margin-top: 0.7rem; transform: rotate(-0.8deg);">
-            <p style="font-family: var(--serif); font-size: 1.35rem; line-height: 1.3;">
-              "Porque são esses os papéis de uma mulher: ser esposa ou mãe de alguém."
-            </p>
-            <p style="font-family: var(--mono); font-size: 0.74rem; color: var(--red); margin-top: 0.45rem;">
-              — Painel 2 · Audição para mãe de Cindazunda
-            </p>
+          <div class="apa-quote" style="transform: rotate(-0.6deg);">
+            <blockquote>
+              "Nesta peça faço o papel da mãe da Cindazunda e de mulher do rei Hermenerico. Porque são esses os papéis de uma mulher: ser esposa ou mãe de alguém."
+            </blockquote>
+            <div class="apa-ref"><span>(L.-I. Bertelo, em TEUC, 2026, Painel 2)</span></div>
           </div>
 
-          <p style="margin-top: 1rem; font-size: 1.05rem; line-height: 1.4;">
-            O rosto projetado em escala gigante transforma a seleção normativa de gênero em espetáculo público.
-          </p>
-          <span class="cite-pill">(Giannachi &amp; Westerman, 2018)</span>
+          <div class="apa-quote dark-quote">
+            <blockquote>
+              ". . . it becomes clear how indivisible are any given performance and its documentation. It might be ordinary now to question the seemingly straightforward temporal sequence whereby action necessarily precedes concerns about registration . . ."
+            </blockquote>
+            <div class="apa-ref"><span>(Westerman, 2018, p. 2)</span></div>
+          </div>
         </div>
 
         <div class="media-wrap">
@@ -1170,7 +1304,7 @@
 
           <div id="casting-photo-wrap" class="photo-collage-box" style="box-shadow: 10px 10px 0 var(--sky);">
             <img src="efcoimbra (3).jpg" data-fallback="efcoimbra (3).jpeg" alt="Atriz ao microfone com rosto duplicado no telão" class="zoomable" />
-            <span class="photo-badge">Corpo presencial + imagem-arquivo ao vivo</span>
+            <span class="photo-badge">Corpo presencial + imagem julgada ao vivo</span>
           </div>
 
           <div id="casting-video-wrap" class="video-stage" style="display: none;">
@@ -1183,57 +1317,77 @@
       </div>
 
       <footer class="slide-footer">
-        <span>Secção 04 · Painel 2 — Audições ao microfone</span>
-        <span>12 / 16</span>
+        <span>Dispositivo de vídeo em tempo real · Do mito seiscentista ao sexismo contemporâneo</span>
+        <span>10 / 14</span>
       </footer>
     </section>
 
-    <!-- 13 · SECÇÃO 5 (PARTE A): RAINHA BUFA & ANDOR EM PLÁSTICO FILME -->
-    <section class="slide" data-notes="Ponto 5A (~1min): A saída do palco para a rua. A procissão devocional da Rainha Santa vira a procissão da 'Rainha Bufa' embrulhada em plástico filme no meio da Baixa.">
+    <!-- 11 · SAIR DA CAIXA PRETA: RAINHA DOS BUFÕES -->
+    <section class="slide" data-notes="Salto para a rua (~50s): O andor de plástico filme da 'Rainha dos Bufões' na Baixa (Festival Inopinado) iluminado pela tática espacial em Certeau (p. 37) e pela ruptura das expectativas corporais no espaço público em Micu (2022, p. 5).">
       <header class="slide-top">
-        <span class="section-sticker">05 · Da Caixa Preta à Rua</span>
-        <span class="top-meta">Parte 1/2 · Profanação do Cortejo</span>
+        <span class="section-sticker">Invasão da Baixa</span>
+        <span class="top-meta">Quando o Palco Não Basta</span>
       </header>
 
       <div class="slide-body cols-split">
         <div>
-          <h2>Da Rainha Santa à <span class="hl-red">"Rainha Bufa"</span></h2>
-          <ul class="short-points">
-            <li>
-              <strong>Relíquia precária:</strong> andor improvisado com plástico filme e estandarte pintado à mão.
-            </li>
-            <li class="red-accent">
-              <strong>Infiltração tática:</strong> o cortejo não pede palco — atravessa e bagunça o fluxo turístico da Baixa.
-              <div><span class="cite-pill">(Certeau, 1984)</span></div>
-            </li>
-          </ul>
+          <h2 style="margin-bottom: 0.5rem;">Da Rainha Santa à <span class="hl-red">"Rainha dos Bufões"</span></h2>
+
+          <p class="lead-note" style="margin-bottom: 0.55rem;">
+            No lugar do andor dourado, uma performer erguida numa caixa envolta em plástico filme infiltrando-se sem licença na calçada turística.
+          </p>
+
+          <div class="apa-quote compact">
+            <blockquote>
+              "The space of a tactic is the space of the other. . . . It must vigilantly make use of the cracks that particular conjunctions open in the surveillance of the proprietary powers. It poaches in them. It creates surprises in them."
+            </blockquote>
+            <div class="apa-ref"><span>(Certeau, 1980/1984, p. 37)</span></div>
+          </div>
+
+          <div class="apa-quote compact dark-quote">
+            <blockquote>
+              "When performance art leaves the space of the museum, the theatre, or the art gallery and enters other public spaces, expectations about how bodies should behave in these spaces are disrupted . . ."
+            </blockquote>
+            <div class="apa-ref"><span>(Micu, 2022, p. 5)</span></div>
+          </div>
         </div>
 
         <div class="photo-collage-box" style="transform: rotate(-1.2deg); box-shadow: 12px 12px 0 var(--lime);">
-          <img src="efcoimbra (12).jpg" data-fallback="efcoimbra (12).jpeg" alt="Arruada no Festival Inopinado — Foto de Carlos Gomes" class="zoomable" />
-          <span class="photo-badge">Arruada · Festival Inopinado · Foto: Carlos Gomes</span>
+          <img src="efcoimbra (12).jpg" data-fallback="efcoimbra (12).jpeg" alt="Rainha dos Bufões na arruada do Festival Inopinado — Foto de Carlos Gomes" class="zoomable" />
+          <span class="photo-badge">Rainha dos Bufões · Festival Inopinado · Foto: Carlos Gomes</span>
         </div>
       </div>
 
       <footer class="slide-footer">
-        <span>Secção 05 · Foto: Carlos Gomes (arruada no âmbito do Festival Inopinado)</span>
-        <span>13 / 16</span>
+        <span>Foto: Carlos Gomes (Festival Inopinado) · Enquadramento (framing) no espaço público: Micu (2022, pp. 5–6)</span>
+        <span>11 / 14</span>
       </footer>
     </section>
 
-    <!-- 14 · SECÇÃO 5 (PARTE B): CORPOS EM ALIANÇA NA CALÇADA -->
-    <section class="slide" data-notes="Ponto 5B (~55s): Mostrar o impacto físico e sonoro do bando na rua (sopros, percussão, careta junto às esplanadas). Fechar com Judith Butler (2015) sobre corpos em aliança e direito de aparecer.">
+    <!-- 12 · CORPOS EM ALIANÇA NA CALÇADA -->
+    <section class="slide" data-notes="Clímax na rua (~50s): Referenciar lado a lado Judith Butler (2015, pp. 8, 11: direito performativo de aparecer) e Andreea Micu (2022, p. 53, via Fischer-Lichte: autopoietic feedback loop em tempo real com transeuntes, lojistas e turistas).">
       <header class="slide-top">
-        <span class="section-sticker">05 · Da Caixa Preta à Rua</span>
-        <span class="top-meta">Parte 2/2 · Corpos em Aliança</span>
+        <span class="section-sticker">Corpos na Rua</span>
+        <span class="top-meta">Atrito Direto nas Esplanadas</span>
       </header>
 
-      <div class="slide-body" style="gap: 1.2rem;">
-        <div style="display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
-          <h2 style="margin-bottom: 0;">Direito de Aparecer na <span class="hl-lime">Calçada Turística</span></h2>
-          <div>
-            <span class="cite-pill">(Butler, 2015)</span>
-            <span class="cite-pill">(Kershaw, 1999)</span>
+      <div class="slide-body" style="gap: 0.7rem;">
+        <div>
+          <h2 style="margin-bottom: 0.4rem;">Aparecer onde não se foi <span class="hl-lime">convidado</span></h2>
+          <div class="quote-row-2">
+            <div class="apa-quote compact lime-bar" style="margin-top: 0;">
+              <blockquote>
+                ". . . forms of assembly already signify prior to, and apart from, any particular demands they make. . . . when bodies assemble on the street . . . they are exercising a plural and performative right to appear . . ."
+              </blockquote>
+              <div class="apa-ref"><span>(Butler, 2015, pp. 8, 11)</span></div>
+            </div>
+
+            <div class="apa-quote compact dark-quote" style="margin-top: 0;">
+              <blockquote>
+                "The very relationship between audiences and performers in real time is what creates much of performance art. . . . the ‘autopoietic feedback loop’ . . . a process of interaction between performers and participants."
+              </blockquote>
+              <div class="apa-ref"><span>(Micu, 2022, p. 53)</span></div>
+            </div>
           </div>
         </div>
 
@@ -1254,74 +1408,102 @@
       </div>
 
       <footer class="slide-footer">
-        <span>Fotos: Carlos Gomes (arruada no âmbito do Festival Inopinado) · Teoria: Butler (2015)</span>
-        <span>14 / 16</span>
+        <span>Fotos: Carlos Gomes (arruada no âmbito do Festival Inopinado)</span>
+        <span>12 / 14</span>
       </footer>
     </section>
 
-    <!-- 15 · QUESTÕES PARA O ARTIGO FINAL -->
-    <section class="slide" data-notes="Fechamento (~50s): Abrir a roda com o professor e colegas deixando 2 perguntas francas para a escrita final de janeiro.">
+    <!-- 13 · PROVOCAÇÕES FINAIS PARA A RODA -->
+    <section class="slide" data-notes="Fecho (~50s): Abrir a conversa rumo ao artigo de 28 de janeiro com as duas tensões: (1) Kershaw + Micu (2022, p. 43) sobre não presumir radicalidade automática dentro da instituição; (2) Schechner (2020, p. 56: aftermath) + Westerman (2018, p. 10) sobre o que sobra na escrita acadêmica.">
       <header class="slide-top">
-        <span class="section-sticker sky">06 · Rumo ao Artigo Final</span>
-        <span class="top-meta">Entrega Escrita · 28/01/2027</span>
+        <span class="section-sticker sky">Para Conversarmos</span>
+        <span class="top-meta">Horizonte do Artigo · 28/01/2027</span>
       </header>
 
       <div class="slide-body cols-equal">
-        <div class="sticker-card" style="transform: rotate(-1.1deg);">
-          <span class="road-num">Questão 01</span>
-          <h3 style="font-family: var(--serif); font-size: 1.75rem; margin: 0.65rem 0;">
-            Subverter de dentro da instituição?
+        <div class="sticker-card" style="transform: rotate(-0.9deg); padding: 1rem 1.2rem;">
+          <span class="road-num">Provocação 01</span>
+          <h3 style="font-family: var(--serif); font-size: 1.52rem; margin: 0.4rem 0;">
+            Morder a mão que abriga?
           </h3>
-          <p style="font-size: 1.04rem; line-height: 1.42;">
-            Onde uma sátira criada dentro do <strong>TEUC</strong> (1938) desmonta a tradição coimbrã — e onde negocia com o prestígio da própria universidade?
+          <p style="font-size: 0.93rem; line-height: 1.35;">
+            Até onde um bando bufônico criado dentro do <strong>TEUC</strong> (1938) fere a tradição coimbrã — e onde ainda depende do selo da própria Universidade?
           </p>
-          <span class="cite-pill">(Estanque, 2016; Kershaw, 1999)</span>
+
+          <div class="apa-quote compact" style="background: #ECE8DF;">
+            <blockquote>
+              ". . . the disciplines of the estate have been developed so as to threaten commodification of even the subtlest and supplest radical impulse."
+            </blockquote>
+            <div class="apa-ref"><span>(Kershaw, 1999, pp. 55–56)</span></div>
+          </div>
+
+          <div class="apa-quote compact sky-bar" style="background: #ECE8DF;">
+            <blockquote>
+              "Part of the job of performance studies is to not assume that performance art is inherently radical because it is formally risqué or because of the stated intentions of its creators."
+            </blockquote>
+            <div class="apa-ref"><span>(Micu, 2022, p. 43)</span></div>
+          </div>
         </div>
 
-        <div class="sticker-card cobalt-card" style="transform: rotate(1deg);">
-          <span class="road-num" style="background: var(--lime); color: var(--ink);">Questão 02</span>
-          <h3 style="font-family: var(--serif); font-size: 1.75rem; margin: 0.65rem 0;">
-            Do cortejo efêmero ao texto escrito
+        <div class="sticker-card cobalt-card" style="transform: rotate(0.9deg); padding: 1rem 1.2rem;">
+          <span class="road-num" style="background: var(--lime); color: var(--ink);">Provocação 02</span>
+          <h3 style="font-family: var(--serif); font-size: 1.52rem; margin: 0.4rem 0;">
+            O <em>aftermath</em> depois do cortejo
           </h3>
-          <p style="font-size: 1.04rem; line-height: 1.42;">
-            Como articular promo, ensaio, fotos de rua e memória de produção como método crítico, sem reduzir o arquivo a mera ilustração?
+          <p style="font-size: 0.93rem; line-height: 1.35;">
+            Como levar vídeo promo, ensaio, fotos de rua e memória de produção para o artigo escrito sem domesticar o incômodo da performance?
           </p>
-          <span class="cite-pill">(Giannachi &amp; Westerman, 2018)</span>
+
+          <div class="apa-quote compact sky-bar">
+            <blockquote>
+              "The continuing life of a performance is its aftermath. . . . The aftermath persists in physical evidence, critical responses, archives, and memories."
+            </blockquote>
+            <div class="apa-ref"><span>(Schechner, 2020, pp. 56–57)</span></div>
+          </div>
+
+          <div class="apa-quote compact lime-bar">
+            <blockquote>
+              ". . . focus not on whether a photograph, video, text . . . is the ‘same’ work as the initial instantiation to which it refers, but on how it differs and what those differences signify . . ."
+            </blockquote>
+            <div class="apa-ref"><span>(Westerman, 2018, p. 10)</span></div>
+          </div>
         </div>
       </div>
 
       <footer class="slide-footer">
-        <span>Secção 06 · Questões abertas para discussão no seminário</span>
-        <span>15 / 16</span>
+        <span>Duas tensões abertas para a escrita final e para o debate agora</span>
+        <span>13 / 14</span>
       </footer>
     </section>
 
-    <!-- 16 · REFERÊNCIAS APA -->
-    <section class="slide" data-notes="Deixar projetado durante o debate caso alguém pergunte pelas edições utilizadas.">
+    <!-- 14 · REFERÊNCIAS APA -->
+    <section class="slide" data-notes="Deixar projetado durante a conversa com o professor e a turma.">
       <header class="slide-top">
-        <span class="section-sticker">07 · Referências</span>
+        <span class="section-sticker">Referências</span>
         <span class="top-meta">Norma APA · 7.ª Edição</span>
       </header>
 
       <div class="slide-body">
         <div>
-          <h2 style="font-size: 2.2rem; margin-bottom: 0.9rem;">Bibliografia &amp; <span class="hl-lime">Fontes</span></h2>
+          <h2 style="font-size: 2rem; margin-bottom: 0.65rem;">Bibliografia &amp; <span class="hl-lime">Fontes</span></h2>
           <div class="refs-grid">
             <p>Butler, J. (2015). <em>Notes toward a performative theory of assembly</em>. Harvard University Press.</p>
-            <p>Certeau, M. de. (1984). <em>The practice of everyday life</em> (S. Rendall, Trad.). University of California Press.</p>
+            <p>Certeau, M. de. (1984). <em>The practice of everyday life</em> (S. Rendall, Trad.). University of California Press. (Obra original publicada em 1980)</p>
             <p>Estanque, E. (2016). <em>Praxe e tradições académicas</em>. Fundação Francisco Manuel dos Santos.</p>
-            <p>Giannachi, G., &amp; Westerman, J. (Eds.). (2018). <em>Histories of performance documentation: Museum, artistic, and scholarly practices</em>. Routledge.</p>
-            <p>Hobsbawm, E. (2013). Introduction: Inventing traditions. In E. Hobsbawm &amp; T. Ranger (Eds.), <em>The invention of tradition</em> (pp. 1–14). Cambridge University Press. (Original de 1983)</p>
+            <p>Hobsbawm, E. (2013). Introduction: Inventing traditions. In E. Hobsbawm &amp; T. Ranger (Eds.), <em>The invention of tradition</em> (pp. 1–14). Cambridge University Press. (Obra original publicada em 1983)</p>
             <p>Kershaw, B. (1999). <em>The radical in performance: Between Brecht and Baudrillard</em>. Routledge.</p>
-            <p>Turner, V. W. (1974). <em>O processo ritual: Estrutura e antiestrutura</em> (N. C. de Castro, Trad.). Vozes. (Original de 1969)</p>
-            <p>Inácio, H. (Encenador), Valle, M. V. do (Design gráfico &amp; Vídeo), Duarte, J. (Fotografia TAGV/MTU), &amp; Gomes, C. (Fotografia Arruada/Festival Inopinado). (2026). <em>Coimbra: The best city to live and to love</em>. TEUC.</p>
+            <p>Micu, A. S. (2022). <em>Performance studies: The basics</em>. Routledge. https://doi.org/10.4324/9780429286377</p>
+            <p>Schechner, R. (2020). <em>Performance studies: An introduction</em> (4.ª ed.). Routledge.</p>
+            <p>Turner, V. W. (1974). <em>O processo ritual: Estrutura e antiestrutura</em> (N. C. de Castro, Trad.). Vozes. (Obra original publicada em 1969)</p>
+            <p>Westerman, J. (2018). Introduction: Practical histories: How we do things with performance. In G. Giannachi &amp; J. Westerman (Eds.), <em>Histories of performance documentation: Museum, artistic, and scholarly practices</em> (pp. 1–12). Routledge.</p>
+            <p>TEUC — Curso Bienal 2025/2026 (Criação coletiva: dramaturgia, figurinos, cenário e improviso ao vivo; fala citada no Painel 2: L.-I. Bertelo), &amp; Inácio, H. (Encenação e co-dramaturgia). (2026). <em>Coimbra: The best city to live and to love</em> [Espetáculo; design/vídeo: M. V. do Valle; fotos: J. Duarte &amp; C. Gomes]. TEUC.</p>
           </div>
         </div>
       </div>
 
       <footer class="slide-footer">
         <span>Obrigado! · João Pedro Schwingel Carada</span>
-        <span>16 / 16</span>
+        <span>14 / 14</span>
       </footer>
     </section>
 
@@ -1339,7 +1521,7 @@
   <!-- Floating HUD -->
   <nav id="hud" aria-label="Controles">
     <button class="hud-btn" onclick="prevSlide()" title="Anterior (←)">←</button>
-    <span id="hud-counter" style="font-family: var(--mono); font-size: 0.73rem; color: var(--cream); padding: 0 0.35rem;">01/16</span>
+    <span id="hud-counter" style="font-family: var(--mono); font-size: 0.72rem; color: var(--cream); padding: 0 0.35rem;">01/14</span>
     <button class="hud-btn" onclick="nextSlide()" title="Próximo (→)">→</button>
     <button class="hud-btn on" id="cc-btn" onclick="toggleCC()" title="Alternar legendas (Tecla C)">CC</button>
     <button class="hud-btn" id="srt-btn" onclick="pickSrtFromFolder()" title="Recarregar arquivos .srt editados (modo offline)">SRT</button>
@@ -1355,7 +1537,6 @@
   </div>
 
   <script>
-    // Sem legendas antigas fixas no código: usa exclusivamente os arquivos .srt da pasta!
     const SUBTITLES = {};
     const SRT_MAP = {
       "VE Parte 1.mp4": "video_1.srt",
@@ -1363,7 +1544,7 @@
       "VE Parte 3.mp4": "video_3.srt",
       "VP Parte 1.mp4": "video_4.srt",
       "VP Parte 2.mp4": "video_5.srt"
-};
+    };
 
     function parseSRT(text) {
       const clean = text.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').trim();
@@ -1401,7 +1582,6 @@
       }
     }
 
-    // 1. Tenta ler automaticamente os .srt da mesma pasta (funciona direto em localhost / servidor local / site)
     let loadedViaFetch = 0;
     const videoKeys = Object.keys(SRT_MAP);
     Promise.allSettled(
@@ -1421,13 +1601,11 @@
       if (loadedViaFetch > 0) {
         markSrtLoaded();
       } else {
-        // Se aberto direto como file:/// no Chrome/Edge (que bloqueia fetch local), exibe botão de 1 clique para ler a pasta
         const banner = document.getElementById('srt-banner');
         if (banner) banner.style.display = 'inline-flex';
       }
     });
 
-    // 2. Leitura direta da pasta EP com 1 clique (File System Access API no Chrome/Edge) ou seletor múltiplo de .srt
     async function pickSrtFromFolder() {
       const reverseMap = {};
       Object.keys(SRT_MAP).forEach(v => { reverseMap[SRT_MAP[v].toLowerCase()] = v; });
@@ -1462,7 +1640,6 @@
     function handleSrtUpload(fileList) {
       const reverseMap = {};
       Object.keys(SRT_MAP).forEach(v => { reverseMap[SRT_MAP[v].toLowerCase()] = v; });
-      let count = 0;
       Array.from(fileList).forEach(file => {
         const targetVideo = reverseMap[file.name.toLowerCase()];
         if (!targetVideo) return;
@@ -1471,7 +1648,6 @@
           const parsed = parseSRT(String(ev.target.result || ''));
           if (parsed.length > 0) {
             SUBTITLES[targetVideo] = parsed;
-            count++;
             markSrtLoaded();
           }
         };
@@ -1499,7 +1675,6 @@
       applyTheme(themeIdx + 1);
     }
 
-    // Restaura último tema escolhido se houver
     try {
       const saved = localStorage.getItem('ep_coimbra_theme');
       const found = THEMES.findIndex(t => t.id === saved);
@@ -1610,10 +1785,17 @@
     }
 
     document.querySelectorAll('img').forEach(img => {
+      const multi = img.getAttribute('data-fallbacks');
+      const single = img.getAttribute('data-fallback');
+      const queue = multi ? multi.split('|') : (single ? [single] : []);
+      let idx = 0;
+
       img.addEventListener('error', function handleErr() {
-        const fb = img.getAttribute('data-fallback');
-        if (fb && img.src.indexOf(fb) === -1) img.src = fb;
-      }, { once: true });
+        if (idx < queue.length) {
+          const nextSrc = queue[idx++];
+          img.src = nextSrc;
+        }
+      });
 
       if (img.classList.contains('zoomable')) {
         img.addEventListener('click', () => {
